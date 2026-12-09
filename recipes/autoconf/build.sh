@@ -1,7 +1,7 @@
 PKG_CODE="SSTaconf"
 VERSION="2.73"
 URL="https://ftpmirror.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz"
-SHA256=""
+SHA256="9fd672b1c8425fac2fa67fa0477b990987268b90ff36d5f016dae57be0d6b52e"
 
 build_autoconf() {
     banner "Building: autoconf ${VERSION}"
@@ -9,6 +9,7 @@ build_autoconf() {
     rm -rf "$dest" "${WORK}/autoconf-${VERSION}"
 
     download "${URL}" "${SOURCES}/autoconf-${VERSION}.tar.xz"
+    verify_sha256 "${SOURCES}/autoconf-${VERSION}.tar.xz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/autoconf-${VERSION}.tar.xz"
 
     # autoconf is a pure Perl/shell package -- it doesn't need cross-compilation
