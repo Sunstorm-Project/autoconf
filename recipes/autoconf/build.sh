@@ -20,7 +20,14 @@ build_autoconf() {
         > "${LOGS}/autoconf-configure.log" 2>&1
 
     log "  Installing autoconf..."
-    logged_make "${LOGS}/autoconf-install.log" install DESTDIR="${dest}"
+    logged_make "${LOGS}/autoconf-install.log" install DESTDIR="${dest}" || return 1
+
+    # Point installed scripts at the packaged Solaris interpreters.
+    local program
+    for program in autoconf autoheader autom4te autoreconf autoscan autoupdate ifnames; do
+        sed -i "s|/usr/bin/perl|${PREFIX}/bin/perl|g; s|/usr/bin/m4|${PREFIX}/bin/m4|g" \
+            "${dest}${PREFIX}/bin/${program}" || return 1
+    done
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/autoconf"
 }
